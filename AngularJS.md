@@ -40,13 +40,17 @@ Create an application:
       var app = angular.module('store', []);
     })();
 
-**Expressions**
+## Expressions
+
+Expressions - how values get displayed within the page.
 
 * Evaluated against an Angular *scope* object.
 * No conditionals, loops or exceptions.
 * Expressions enclosed in {{ expression }}
 
-**Directives** - HTML annotations that trigger Javascript behaviors.
+## Directives
+
+Directives - HTML annotations that trigger Javascript behaviors.
 
 ``ng-app`` - attach the Application Module to the page
 
@@ -72,7 +76,7 @@ Create an application:
 Controllers help us to get data on to the page. Controllers are where we
 define our app's behavior by defining functions and values.
 
-**Expressions** - How values get displayed within the page.
+## Filters
 
 Formatting with filters.
 
@@ -82,7 +86,7 @@ Formatting with filters.
     {{ 'My Description' | limitTo:8 }} --> My Descr
     {{ data | orderBy:'-price' }}  --> sorts from most expensive to least expensive
   
-Images.
+## Images
 
     <img src="{{ product.images[0].full }}" />  --> ERROR
   
@@ -91,6 +95,8 @@ The browser tries to load images *before* the Expression evaluates.
     <img ng-src="{{ product.images[0].full }}" />  --> ERROR
 
 Codepen with example from CodeSchool course: http://codepen.io/vero4ka/pen/OMOvab
+
+## Form validation
 
 **Add validation to form**:
 
@@ -142,14 +148,14 @@ So we can use it in our CSS:
   
 Angular has build-in email, url, numbers (min/max) validation.
 
-**Directives**
+## Directives
 
 * Template-expanding Directives
 * Expressing complex UI
 * Calling events and registering event handlers
 * Reusing common components
 
-*Element directive*:
+### Element directive
 
      <product-title></product-title>
   
@@ -161,7 +167,7 @@ Angular has build-in email, url, numbers (min/max) validation.
       };
     });
   
-*Attribute directive*:
+### Attribute directive
 
     <h3 product-title></h3>
   
@@ -172,7 +178,7 @@ Angular has build-in email, url, numbers (min/max) validation.
       };
     });
   
-*Directive Controllers*:
+## Directive Controllers
 
     <product-panels></product-panels>
 
@@ -187,7 +193,7 @@ Angular has build-in email, url, numbers (min/max) validation.
       };
     });
   
-**Dependencies**
+## Dependencies
 
     // index.html
   
@@ -212,7 +218,7 @@ Angular has build-in email, url, numbers (min/max) validation.
       app.directive('productPanels'), function() { ... });
     })();
   
-**Services**
+## Services
 
 Allow to get data from API.
 
