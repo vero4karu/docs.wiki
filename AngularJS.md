@@ -50,19 +50,19 @@ Create an application:
 
 ``ng-app`` - attach the Application Module to the page
 
-  <html ng-app="store">
+    <html ng-app="store">
 
 ``ng-controller`` - attach a Controller function to the pages
 
-  <body ng-controller="StoreController as store">
+    <body ng-controller="StoreController as store">
 
 ``ng-show`` / ``ng-hide`` - display a section based on an Expression
 
-  <h1 ng-show="name"> Hello, {{ name }}! <h1>
+    <h1 ng-show="name"> Hello, {{ name }}! <h1>
 
 ``ng-repeat`` - repeat a section for each item in an Array
 
-  <li ng-repeat="product in store.products"> {{ product.name }} </li>
+    <li ng-repeat="product in store.products"> {{ product.name }} </li>
 
 *Two-way data binding*: ``ng-model`` directive.
 
@@ -76,11 +76,11 @@ define our app's behavior by defining functions and values.
 
 Formatting with filters.
 
-  {{ data | filter:options }}
-  {{ '1388123412323' | date:'MM/dd/yyyy @ h:mma' }} --> 12/27/2013 @ 12:50AM
-  {{ 'octagon gem' | uppercase }} --> OCTAGON GEM
-  {{ 'My Description' | limitTo:8 }} --> My Descr
-  {{ data | orderBy:'-price' }}  --> sorts from most expensive to least expensive
+    {{ data | filter:options }}
+    {{ '1388123412323' | date:'MM/dd/yyyy @ h:mma' }} --> 12/27/2013 @ 12:50AM
+    {{ 'octagon gem' | uppercase }} --> OCTAGON GEM
+    {{ 'My Description' | limitTo:8 }} --> My Descr
+    {{ data | orderBy:'-price' }}  --> sorts from most expensive to least expensive
   
 Images.
 
