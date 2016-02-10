@@ -84,11 +84,11 @@ Formatting with filters.
   
 Images.
 
-  <img src="{{ product.images[0].full }}" />  --> ERROR
+    <img src="{{ product.images[0].full }}" />  --> ERROR
   
 The browser tries to load images *before* the Expression evaluates.
 
-  <img ng-src="{{ product.images[0].full }}" />  --> ERROR
+    <img ng-src="{{ product.images[0].full }}" />  --> ERROR
 
 Codepen with example from CodeSchool course: http://codepen.io/vero4ka/pen/OMOvab
 
@@ -96,25 +96,25 @@ Codepen with example from CodeSchool course: http://codepen.io/vero4ka/pen/OMOva
 
 1. Turn off HTML validations (of browsers)
 
-  <form name="reviewForm" novalidate>
+    <form name="reviewForm" novalidate>
   
 2. Mark required fields
 
-  <input nama="author" required>
+    <input nama="author" required>
   
 3. Check if validation works (via form name):
 
-  <div>review form is {{reviewForm.$valid}}</div>
+    <div>review form is {{reviewForm.$valid}}</div>
 
 4. Prevent the form from getting submitted:
 
-  <form name="reviewForm" ng-submit="reviewForm.$valid && reviewCtrl.addReview(product)" novalidate>
+    <form name="reviewForm" ng-submit="reviewForm.$valid && reviewCtrl.addReview(product)" novalidate>
   
 5. Show the user why the form isn't valid.
 
 Angular adds some classes:
 
-  <input name="author" type="email" class="ng-pristine ng-invalid" />
+    <input name="author" type="email" class="ng-pristine ng-invalid" />
   
 ``ng-pristine`` - the field hasn't been touched.
 
@@ -122,7 +122,7 @@ Angular adds some classes:
 
 And on change the class gets updated:
  
-  <input name="author" type="email" class="ng-dirty ng-invalid" />
+    <input name="author" type="email" class="ng-dirty ng-invalid" />
   
 ``ng-dirty`` - the field was changed.
 
@@ -132,13 +132,13 @@ When we have a valid email it becomes:
 
 So we can use it in our CSS:
 
-  .ng-invalid.ng-dirty {
-    border-color: #FA787E;  // red
-  }
+    .ng-invalid.ng-dirty {
+      border-color: #FA787E;  // red
+    }
 
-  .ng-valid.ng-dirty {
-    border-color: #78FA89; // green
-  }
+    .ng-valid.ng-dirty {
+      border-color: #78FA89; // green
+    }
   
 Angular has build-in email, url, numbers (min/max) validation.
 
@@ -151,66 +151,66 @@ Angular has build-in email, url, numbers (min/max) validation.
 
 *Element directive*:
 
-  <product-title></product-title>
+     <product-title></product-title>
   
-  app.directive('productTitle', function() {
-    return {
-      // a configuration object defining how your directive will work
-      restrict: 'E',  // directive type - Element
-      templateUrl: 'product-title.html'
-    };
-  });
+    app.directive('productTitle', function() {
+      return {
+        // a configuration object defining how your directive will work
+        restrict: 'E',  // directive type - Element
+        templateUrl: 'product-title.html'
+      };
+    });
   
 *Attribute directive*:
 
-  <h3 product-title></h3>
+    <h3 product-title></h3>
   
-  app.directive('productTitle', function() {
-    return {
-      restrict: 'A',  // directive type - Attribute
-      templateUrl: 'product-title.html'
-    };
-  });
+    app.directive('productTitle', function() {
+      return {
+        restrict: 'A',  // directive type - Attribute
+        templateUrl: 'product-title.html'
+      };
+    });
   
 *Directive Controllers*:
 
-  <product-panels></product-panels>
+    <product-panels></product-panels>
 
-  app.directive('productPanels', function() {
-    return {
-      restrict: 'E',
-      templateUrl: 'product-panels.html',
-      controllerAs: 'panels',
-      controller: function() {
-      
-      }
-    };
-  });
+    app.directive('productPanels', function() {
+      return {
+        restrict: 'E',
+        templateUrl: 'product-panels.html',
+        controllerAs: 'panels',
+        controller: function() {
+        
+        }
+      };
+    });
   
 **Dependencies**
 
-  // index.html
+    // index.html
   
-  <script src="angular.js"></script>
-  <script src="app.js"></script>
-  <script src="products.js"></script>
+    <script src="angular.js"></script>
+    <script src="app.js"></script>
+    <script src="products.js"></script>
 
-  // app.js
+    // app.js
   
-  (function(){
-    var app = angular.module('store', ['store-products']);
+    (function(){
+      var app = angular.module('store', ['store-products']);
     
-    app.controller('storeController'), function() { ... });
-  })();
+      app.controller('storeController'), function() { ... });
+    })();
 
-  // products.js
+    // products.js
   
-  (function(){
-    var app = angular.module('store-products', []);
+    (function(){
+      var app = angular.module('store-products', []);
     
-    app.directive('productTitle'), function() { ... });
-    app.directive('productPanels'), function() { ... });
-  })();
+      app.directive('productTitle'), function() { ... });
+      app.directive('productPanels'), function() { ... });
+    })();
   
 **Services**
 
@@ -222,20 +222,20 @@ Allow to get data from API.
 
 ``$log`` - filter in array
 
-  // app.js
+    // app.js
 
-  (function(){
-    var app = angular.module('store', ['store-products']);
+    (function(){
+      var app = angular.module('store', ['store-products']);
     
-    app.controller('storeController', [ '$http', function ($http) {
-      var store = this;
-      store.products = [];  // so when the page loads there will be no errors
+      app.controller('storeController', [ '$http', function ($http) {
+        var store = this;
+        store.products = [];  // so when the page loads there will be no errors
       
-      $http.get('/products.json', {apiKey: 'myApiKey'}).success(function(data){
-        store.products = data;
-      });
-    } ]);
-  })();
+        $http.get('/products.json', {apiKey: 'myApiKey'}).success(function(data){
+          store.products = data;
+        });
+      } ]);
+    })();
 
 
 https://jakearchibald.com/2014/using-serviceworker-today/
